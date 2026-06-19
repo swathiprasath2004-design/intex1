@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swathi P — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1220;
+    --bg-raised: #101A2C;
+    --ink: #EDEFF4;
+    --slate: #8A93A3;
+    --slate-dim: #5C6678;
+    --accent: #FF6B4A;
+    --accent-dim: #FF6B4A33;
+    --teal: #5EEAD4;
+    --line: #232E45;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 15% 8%, #1a2640 0%, transparent 45%),
+      radial-gradient(circle at 85% 92%, #16233a 0%, transparent 40%);
+    z-index:-1;
+    pointer-events:none;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- status bar ---------- */
+  .statusbar{
+    border-bottom: 1px solid var(--line);
+    background: rgba(11,18,32,0.85);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top:0;
+    z-index: 50;
+  }
+  .statusbar .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:14px;
+    padding-bottom:14px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--slate);
+  }
+  .statusbar .branch{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 rgba(94,234,212,0.6);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow: 0 0 0 0 rgba(94,234,212,0.45); }
+    70%{ box-shadow: 0 0 0 6px rgba(94,234,212,0); }
+    100%{ box-shadow: 0 0 0 0 rgba(94,234,212,0); }
+  }
+  .statusbar nav{ display:flex; gap:22px; }
+  .statusbar nav a{
+    color: var(--slate);
+    transition: color .2s ease;
+  }
+  .statusbar nav a:hover, .statusbar nav a:focus-visible{ color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 96px 0 80px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .kicker{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+    margin-bottom: 18px;
+    display:block;
+  }
+  .hero .kicker .punct{ color: var(--slate-dim); }
+
+  .hero h1{
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .const{
+    color: var(--slate-dim);
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 0.42em;
+    display:block;
+    margin-bottom: 10px;
+    letter-spacing: 0;
+  }
+  .hero h1 .quote{ color: var(--slate-dim); }
+  .hero h1 .role{
+    color: var(--accent);
+  }
+
+  .hero p.lede{
+    margin-top: 26px;
+    max-width: 560px;
+    font-size: 17px;
+    color: var(--slate);
+  }
+
+  .hero .meta-row{
+    margin-top: 38px;
+    display:flex;
+    flex-wrap:wrap;
+    gap: 14px;
+  }
+  .meta-chip{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    padding: 8px 14px;
+    border-radius: 6px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .meta-chip svg{ width:14px; height:14px; flex-shrink:0; color: var(--slate); }
+  .meta-chip a{ transition: color .2s ease; }
+  .meta-chip a:hover{ color: var(--accent); }
+
+  .hero .ctas{
+    margin-top: 38px;
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 13px 22px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    cursor:pointer;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{
+    background: var(--accent);
+    color: #1a0a04;
+    font-weight: 600;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-ghost{
+    border-color: var(--line);
+    color: var(--ink);
+    background: transparent;
+  }
+  .btn-ghost:hover{ border-color: var(--slate); transform: translateY(-2px); }
+
+  /* ---------- section scaffolding ---------- */
+  section{
+    padding: 72px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section:last-of-type{ border-bottom:none; }
+
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom: 40px;
+  }
+  .section-head .tag{
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--slate-dim);
+  }
+  .section-head h2{
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+  }
+  .about-grid p{ color: var(--slate); font-size: 16px; }
+  .about-grid p + p{ margin-top: 16px; }
+  .about-grid strong{ color: var(--ink); font-weight: 600; }
+
+  .focus-list{
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+    display:flex;
+    flex-direction:column;
+    gap: 18px;
+  }
+  .focus-list div .k{
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .focus-list div .v{ font-size: 14.5px; color: var(--ink); }
+
+  /* ---------- experience (terminal log feel) ---------- */
+  .timeline{
+    display:flex;
+    flex-direction:column;
+  }
+  .job{
+    display:grid;
+    grid-template-columns: 160px 1fr;
+    gap: 28px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+  .timeline .job:first-child{ border-top:none; }
+  .job time{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--slate-dim);
+    padding-top: 3px;
+  }
+  .job .role{
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .job .org{
+    font-size: 14px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .job .desc{ color: var(--slate); font-size: 14.5px; max-width: 520px; }
+  .status-tag{
+    display:inline-block;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    color: var(--teal);
+  }
+
+  /* ---------- project ---------- */
+  .project-card{
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 36px;
+    position: relative;
+    overflow:hidden;
+  }
+  .project-card::before{
+    content:'';
+    position:absolute;
+    top:-40%; right:-15%;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .project-card .pc-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap: 20px;
+    flex-wrap:wrap;
+    margin-bottom: 22px;
+  }
+  .project-card h3{
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .project-card .pc-stack{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .stack-chip{
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.02);
+  }
+  .pc-feature-list{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 22px;
+  }
+  .pc-feature{
+    display:flex;
+    gap: 12px;
+    align-items:flex-start;
+  }
+  .pc-feature svg{
+    width:16px; height:16px; flex-shrink:0; margin-top:3px;
+    color: var(--accent);
+  }
+  .pc-feature span{ font-size: 14px; color: var(--slate); }
+  .pc-feature span strong{ color: var(--ink); display:block; font-size:14.5px; margin-bottom:2px; }
+
+  /* ---------- skills ---------- */
+  .skills-cols{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .skill-group .k{
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--slate-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 8px;
+  }
+  .skill-chip{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink);
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 6px;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .skill-chip:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- achievements ---------- */
+  .ach-row{
+    display:flex;
+    align-items:center;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+  }
+  .ach-row svg{ width:20px; height:20px; color: var(--teal); flex-shrink:0; }
+  .ach-row p{ font-size: 15px; }
+  .ach-row .loc{ color: var(--slate-dim); font-family: var(--mono); font-size: 12.5px; }
+
+  /* ---------- contact / footer ---------- */
+  .contact{
+    text-align:center;
+    padding-top: 90px;
+    padding-bottom: 90px;
+  }
+  .contact .tag{
+    font-family: var(--mono);
+    color: var(--teal);
+    font-size: 13px;
+    margin-bottom: 18px;
+    display:block;
+  }
+  .contact h2{
+    font-family: var(--display);
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .contact h2 .accent-text{ color: var(--accent); }
+  .contact .ctas{ justify-content:center; margin-top: 36px; }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--slate-dim);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .dot{ animation:none; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 760px){
+    .about-grid{ grid-template-columns: 1fr; gap:32px; }
+    .focus-list{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:24px; }
+    .job{ grid-template-columns: 1fr; gap:6px; }
+    .skills-cols{ grid-template-columns: 1fr; gap:26px; }
+    .pc-feature-list{ grid-template-columns: 1fr; }
+    .statusbar nav{ gap:14px; }
+    .statusbar .wrap{ font-size:11px; }
+    .project-card{ padding:24px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="statusbar">
+    <div class="wrap">
+      <div class="branch">
+        <span class="dot" aria-hidden="true"></span>
+        <span>main · synced · Tiruvannamalai, TN</span>
+      </div>
+      <nav>
+        <a href="#about">about</a>
+        <a href="#experience">experience</a>
+        <a href="#project">project</a>
+        <a href="#skills">skills</a>
+        <a href="#contact">contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="kicker">~/swathi-p <span class="punct">$</span> whoami</span>
+      <h1>
+        <span class="const">const dev =</span>
+        <span class="quote">"</span>Swathi P<span class="quote">"</span><br>
+        <span class="role">Full Stack Developer</span>
+      </h1>
+      <p class="lede">
+        Final-year Computer Science &amp; Engineering student building secure, real-world
+        web systems with the MERN stack — currently interning as a Java Full Stack Developer
+        while finishing my degree.
+      </p>
+
+      <div class="meta-row">
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+919080483014">+91 90804 83014</a>
+        </span>
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6 12 13 2 6"/><path d="M2 6h20v12H2z"/></svg>
+          <a href="mailto:swathiprasath2004@gmail.com">swathiprasath2004@gmail.com</a>
+        </span>
+        <span class="meta-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Tiruvannamalai, Tamil Nadu
+        </span>
+      </div>
+
+      <div class="ctas">
+        <a class="btn btn-primary" href="mailto:swathiprasath2004@gmail.com">Get in touch</a>
+        <a class="btn btn-ghost" href="#project">View project</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">// about</span>
+        <h2>Profile summary</h2>
+      </div>
+      <div class="about-grid reveal">
+        <div>
+          <p>
+            A <strong>highly motivated, detail-oriented</strong> Computer Science and Engineering
+            student with a strong background in full stack development. I focus on delivering
+            robust, secure solutions in fast-paced environments — backed by a habit of continuous
+            learning.
+          </p>
+          <p>
+            Outside of coursework, I bring <strong>communication, leadership, and collaboration</strong>
+            skills to every team I work with, and I've presented research at the national level.
+          </p>
+        </div>
+        <div class="focus-list">
+          <div>
+            <div class="k">Degree</div>
+            <div class="v">B.E. Computer Science &amp; Engineering<br>S.K.P Engineering College (Anna University)</div>
+          </div>
+          <div>
+            <div class="k">Timeline</div>
+            <div class="v">2022 — 2026</div>
+          </div>
+          <div>
+            <div class="k">Core stack</div>
+            <div class="v">Java · React.js · Node.js · MongoDB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">// experience</span>
+        <h2>Work experience</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="job">
+          <time>Nov 2025 — Apr 2026</time>
+          <div>
+            <div class="role">Java Full Stack Developer Intern</div>
+            <div class="org">HIIQ Softwares Solutions (OPC) Pvt. Ltd</div>
+            <p class="desc">Working across the stack on Java-based applications, applying full-cycle development practices in a live commercial environment.</p>
+            <span class="status-tag">● in progress</span>
+          </div>
+        </div>
+        <div class="job">
+          <time>Jul 2025 — Aug 2025</time>
+          <div>
+            <div class="role">Java Developer Intern</div>
+            <div class="org">Approtech R&amp;D Solutions Pvt. Ltd</div>
+            <p class="desc">Built and supported Java-based components, gaining hands-on exposure to professional development workflows and team collaboration.</p>
+            <span class="status-tag">✓ completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">// flagship project</span>
+        <h2>Blood Donation Management System</h2>
+      </div>
+      <div class="project-card reveal">
+        <div class="pc-top">
+          <h3>Connecting donors &amp; recipients, in real time</h3>
+          <div class="pc-stack">
+            <span class="stack-chip">React.js</span>
+            <span class="stack-chip">Node.js</span>
+            <span class="stack-chip">Express.js</span>
+            <span class="stack-chip">MongoDB</span>
+          </div>
+        </div>
+        <p style="color:var(--slate); font-size:15px; max-width:600px;">
+          A full stack platform built to efficiently connect blood donors and recipients
+          during medical emergencies — with security and speed as first-class requirements.
+        </p>
+        <div class="pc-feature-list">
+          <div class="pc-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0V5a4 4 0 0 0-4-4z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            <span><strong>Secure authentication</strong>DigiLocker-based identity verification paired with face biometric login.</span>
+          </div>
+          <div class="pc-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span><strong>Blood group search</strong>Fast lookup so recipients can find a matching donor without delay.</span>
+          </div>
+          <div class="pc-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span><strong>Real-time request handling</strong>Donation requests and tracking update live as they're actioned.</span>
+          </div>
+          <div class="pc-feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span><strong>Admin panel</strong>Monitors user activity and manages requests with data security enforced throughout.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">// skills</span>
+        <h2>Toolbox</h2>
+      </div>
+      <div class="skills-cols reveal">
+        <div class="skill-group">
+          <div class="k">Programming</div>
+          <div class="chip-row">
+            <span class="skill-chip">Java</span>
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">JavaScript</span>
+            <span class="skill-chip">HTML</span>
+            <span class="skill-chip">CSS</span>
+            <span class="skill-chip">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="k">Frameworks</div>
+          <div class="chip-row">
+            <span class="skill-chip">React.js</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="k">Tools</div>
+          <div class="chip-row">
+            <span class="skill-chip">GitHub</span>
+            <span class="skill-chip">Microsoft Office 365</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">// achievements</span>
+        <h2>Recognition</h2>
+      </div>
+      <div class="reveal">
+        <div class="ach-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M9 14.5 7 22l5-3 5 3-2-7.5"/></svg>
+          <p>Presented national-level research papers</p>
+          <span class="loc">Tiruvannamalai, Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <span class="tag">// contact</span>
+      <h2>Open to internship &amp; full stack roles —<br>let's <span class="accent-text">build something</span> together.</h2>
+      <div class="ctas">
+        <a class="btn btn-primary" href="mailto:swathiprasath2004@gmail.com">swathiprasath2004@gmail.com</a>
+        <a class="btn btn-ghost" href="tel:+919080483014">+91 90804 83014</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Swathi P</span>
+      <span>build: stable</span>
+    </div>
+  </footer>
+
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
